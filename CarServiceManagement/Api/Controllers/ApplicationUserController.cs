@@ -1,4 +1,5 @@
-﻿using Application.Commands.ApplicationUser.LoginUser;
+﻿using Application.Commands.ApplicationUser.AddNewOwner;
+using Application.Commands.ApplicationUser.LoginUser;
 using Application.Commands.ApplicationUser.RegisterNewClient;
 using Application.Dto.ApplicationUser;
 using Application.Queries.ApplicationUser.GetAllUsers;
@@ -43,9 +44,15 @@ public class ApplicationUserController : ControllerBase
         var token = await _mediator.Send(new GenerateJwtCommand(loginRequest), cancellationToken);
 
         return Ok(new { accessToken = token, tokenType = "Bearer" });
-       
     }
 
+    [Authorize(Roles = "Admin")]
+    [HttpPost("owners")]
+    public async Task<IActionResult> AddNewOwner([FromBody] ApplicationUserDto.RegisterNewUserDto request, CancellationToken cancellationToken)
+    {
+        var ownerId = await _mediator.Send(new AddNewOwnerCommand(request));
+        return StatusCode(StatusCodes.Status200OK, ownerId);
+    }
 
 
 }
