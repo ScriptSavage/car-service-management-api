@@ -1,4 +1,6 @@
-﻿using Application.Commands.ApplicationUser.RegisterNewClient;
+﻿using Application.Commands.ApplicationUser.AddNewOwner;
+using Application.Commands.ApplicationUser.RegisterNewClient;
+using Application.Commands.Employee.CreateNewEmployee;
 using Application.Commands.Vehicle.CreateVehicle;
 using Application.Queries.ApplicationUser.GetAllUsers;
 using Application.Queries.Customers.GetCustomerById;
@@ -32,6 +34,8 @@ public static class ApplicationExtensions
 
         services.AddMediatR(typeof(RegisterNewCustomerCommand));
         services.AddMediatR(typeof(CreateVehicleCommand));
+        services.AddMediatR(typeof(AddNewOwnerCommand));
+        services.AddMediatR(typeof(CreateNewEmployeeCommand));
         
         services.AddMediatR(typeof(GetAllUserQuery));
         services.AddMediatR(typeof(GetCustomerByIdQuery));
