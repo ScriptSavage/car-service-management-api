@@ -29,14 +29,14 @@ public class CreateVehicleCommandHandler : IRequestHandler<CreateVehicleCommand,
         var user = await _userManager.FindByIdAsync(request.UserId);
         if (user is null)
         {
-            throw new UnauthorizedAccessException("XDD");
+            throw new UnauthorizedAccessException();
         }
 
         var customer = await _customerRepository.FindCustomerByApplicationUserId(user.Id);
 
         if (customer is null)
         {
-            throw new UnauthorizedAccessException("DUPA");
+            throw new UnauthorizedAccessException();
         }
 
         var newVehicle = new Infrastructure.Entities.Vehicle
