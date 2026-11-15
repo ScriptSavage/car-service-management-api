@@ -6,7 +6,7 @@ public static class RoleSeeder
 {
     public static async Task SeedRolesAsync(RoleManager<IdentityRole<long>> roleManager)
     {
-        string[] roles = ["Admin", "Owner", "User"];
+        string[] roles = ["Admin", "Owner", "User", "Employee"];
 
         foreach (var roleName in roles)
         {
