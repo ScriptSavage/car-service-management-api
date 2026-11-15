@@ -12,6 +12,8 @@ public class CarServiceContext : IdentityDbContext<ApplicationUser, IdentityRole
     public DbSet<Customer> Customers { get; set; }
 
     public DbSet<Vehicle> Vehicles { get; set; }
+
+    public DbSet<Employee> Employees { get; set; }  
     
     public CarServiceContext(DbContextOptions<CarServiceContext> options) : base(options)
     {
