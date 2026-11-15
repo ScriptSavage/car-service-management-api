@@ -33,5 +33,11 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
             .WithOne(e=>e.ApplicationUser)
             .HasForeignKey<Customer>(e => e.ApplicationUserId)
             .OnDelete(DeleteBehavior.Cascade);
+        
+        builder.HasOne(e=>e.Employee)
+            .WithOne(e=>e.ApplicationUser)
+            .HasForeignKey<Employee>(e => e.ApplicationUserId)
+            .OnDelete(DeleteBehavior.Cascade);
+        
     }
 }

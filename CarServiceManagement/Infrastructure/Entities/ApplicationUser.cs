@@ -12,4 +12,6 @@ public class ApplicationUser : IdentityUser<long>
     public DateTime? LastPasswordChangedAt { get; set; }
 
     public Customer? Customer { get; set; }
+
+    public Employee? Employee { get; set; }
 }
