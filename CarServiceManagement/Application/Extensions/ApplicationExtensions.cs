@@ -2,6 +2,7 @@
 using Application.Commands.ApplicationUser.RegisterNewClient;
 using Application.Commands.Employee.CreateNewEmployee;
 using Application.Commands.Services.AddServiceToWorkshop;
+using Application.Commands.Services.ChangeServicePrice;
 using Application.Commands.Services.CreateNewService;
 using Application.Commands.Vehicle.CreateVehicle;
 using Application.Commands.Workshop.CreateNewWorkshop;
@@ -44,6 +45,7 @@ public static class ApplicationExtensions
         services.AddMediatR(typeof(ModifyWorkshopCommand));
         services.AddMediatR(typeof(CreateNewServiceCommand));
         services.AddMediatR(typeof(AddServiceToWorkshopCommand));
+        services.AddMediatR(typeof(ChangeServicePriceCommand));
         
         services.AddMediatR(typeof(GetAllUserQuery));
         services.AddMediatR(typeof(GetCustomerByIdQuery));
