@@ -50,7 +50,7 @@ public class ApplicationUserController : ControllerBase
     [HttpPost("owners")]
     public async Task<IActionResult> AddNewOwner([FromBody] ApplicationUserDto.RegisterNewUserDto request, CancellationToken cancellationToken)
     {
-        var ownerId = await _mediator.Send(new AddNewOwnerCommand(request));
+        var ownerId = await _mediator.Send(new AddNewOwnerCommand(request), cancellationToken);
         return StatusCode(StatusCodes.Status200OK, ownerId);
     }
 
