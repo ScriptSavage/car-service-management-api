@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Application.Commands.Services.AddServiceToWorkshop;
+using Application.Commands.Services.ChangeServicePrice;
 using Application.Dto.Service;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -31,5 +32,19 @@ public class WorkshopServiceController : ControllerBase
         var result = await _mediator.Send(new AddServiceToWorkshopCommand(userId,serviceId,request));
         
         return Ok(result);
+    }
+
+    [HttpPatch("{serviceId:long}")]
+    [Authorize(Roles = "Owner")]
+    public async Task<IActionResult> ChangeServicePrice([FromBody] NewServicePriceDto request, long serviceId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        await _mediator.Send(new ChangeServicePriceCommand(userId, serviceId, request));
+        return NoContent();
     }
 }
