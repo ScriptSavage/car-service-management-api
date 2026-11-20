@@ -1,7 +1,11 @@
 ﻿using Application.Commands.ApplicationUser.AddNewOwner;
 using Application.Commands.ApplicationUser.RegisterNewClient;
 using Application.Commands.Employee.CreateNewEmployee;
+using Application.Commands.Services.AddServiceToWorkshop;
+using Application.Commands.Services.CreateNewService;
 using Application.Commands.Vehicle.CreateVehicle;
+using Application.Commands.Workshop.CreateNewWorkshop;
+using Application.Commands.Workshop.ModifyWorkshop;
 using Application.Queries.ApplicationUser.GetAllUsers;
 using Application.Queries.Customers.GetCustomerById;
 using Infrastructure.Database;
@@ -36,10 +40,14 @@ public static class ApplicationExtensions
         services.AddMediatR(typeof(CreateVehicleCommand));
         services.AddMediatR(typeof(AddNewOwnerCommand));
         services.AddMediatR(typeof(CreateNewEmployeeCommand));
+        services.AddMediatR(typeof(CreateNewWorkshopCommand));
+        services.AddMediatR(typeof(ModifyWorkshopCommand));
+        services.AddMediatR(typeof(CreateNewServiceCommand));
+        services.AddMediatR(typeof(AddServiceToWorkshopCommand));
         
         services.AddMediatR(typeof(GetAllUserQuery));
         services.AddMediatR(typeof(GetCustomerByIdQuery));
-
+        
         
     }
         
