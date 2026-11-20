@@ -1,5 +1,6 @@
 using Infrastructure.Database;
 using Infrastructure.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories.WorkshopServiceRepo;
 
@@ -16,13 +17,19 @@ public class WorkshopServiceRepository : IWorkshopServiceRepository
        await _context.WorkshopServices.AddAsync(entity);
     }
 
-    public Task<IEnumerable<WorkshopService>> GetAllAsync()
+    public async Task<IEnumerable<WorkshopService>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        return await _context.WorkshopServices.ToListAsync();
     }
 
     public Task<WorkshopService?> GetByIdAsync(long id)
     {
         throw new NotImplementedException();
+    }
+
+    public async Task<WorkshopService?> GetByIdAsync(long workshopId, long serviceId)
+    {
+        return await _context.WorkshopServices
+            .FindAsync(serviceId, workshopId);
     }
 }
