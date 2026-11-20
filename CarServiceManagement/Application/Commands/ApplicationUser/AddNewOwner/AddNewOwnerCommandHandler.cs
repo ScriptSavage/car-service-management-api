@@ -1,4 +1,5 @@
-﻿using Application.Dto.ApplicationUser;
+﻿using System.Data;
+using Application.Dto.ApplicationUser;
 using Infrastructure.Helpers;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -18,36 +19,48 @@ public class AddNewOwnerCommandHandler : IRequestHandler<AddNewOwnerCommand,long
 
     public async Task<long> Handle(AddNewOwnerCommand request, CancellationToken cancellationToken)
     {
-        var newOwner = new Infrastructure.Entities.ApplicationUser
-        {
-            UserName = request.NewOwnerDto.UserName,
-            FirstName = request.NewOwnerDto.FirstName,
-            LastName = request.NewOwnerDto.LastName,
-            Email = request.NewOwnerDto.Email,
-            PhoneNumber = request.NewOwnerDto.PhoneNumber,
-        };
+
+       var transaction = await _unitOfWork.BeginTransactionAsync();
+
+       try
+       {
+           var newOwner = new Infrastructure.Entities.ApplicationUser
+           {
+               UserName = request.NewOwnerDto.UserName,
+               FirstName = request.NewOwnerDto.FirstName,
+               LastName = request.NewOwnerDto.LastName,
+               Email = request.NewOwnerDto.Email,
+               PhoneNumber = request.NewOwnerDto.PhoneNumber,
+           };
 
 
-        if (request.NewOwnerDto.Password != request.NewOwnerDto.ConfirmPassword)
-        {
-            throw new ArgumentException("Passwords do not match");
-        }
+           if (request.NewOwnerDto.Password != request.NewOwnerDto.ConfirmPassword)
+           {
+               throw new ArgumentException("Passwords do not match");
+           }
 
-        var createOwnerResult = await _userManager.CreateAsync(newOwner, request.NewOwnerDto.Password);
-        if (!createOwnerResult.Succeeded)
-        {
-            createOwnerResult.Errors.ToList().ForEach(error => Console.WriteLine(error.Description));
-        }
+           var createOwnerResult = await _userManager.CreateAsync(newOwner, request.NewOwnerDto.Password);
+           if (!createOwnerResult.Succeeded)
+           {
+               createOwnerResult.Errors.ToList().ForEach(error => Console.WriteLine(error.Description));
+           }
 
-        var addToRoleResult = await _userManager.AddToRoleAsync(newOwner, "Owner");
+           var addToRoleResult = await _userManager.AddToRoleAsync(newOwner, "Owner");
 
-        if (!addToRoleResult.Succeeded)
-        {
-            addToRoleResult.Errors.ToList().ForEach(error => Console.WriteLine(error.Description));
-        }
+           if (!addToRoleResult.Succeeded)
+           {
+               addToRoleResult.Errors.ToList().ForEach(error => Console.WriteLine(error.Description));
+           }
 
-        await _unitOfWork.SaveChangesAsync();
-        
-        return newOwner.Id;
+           await transaction.CommitAsync(cancellationToken);
+           await _unitOfWork.SaveChangesAsync();
+           return newOwner.Id;
+       }
+       catch (Exception e)
+       {
+           await transaction.RollbackAsync(CancellationToken.None);
+           Console.WriteLine(e.Message);
+           throw;
+       }
     }
 }
