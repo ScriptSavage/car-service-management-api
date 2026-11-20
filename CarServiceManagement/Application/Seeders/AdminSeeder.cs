@@ -14,8 +14,8 @@ public static class AdminSeeder
         {
             UserName = admin["Login"],
             Email = admin["Email"],
-            FirstName = "Admin",
-            LastName = "Admin",
+            FirstName = "admin",
+            LastName = "admin",
             SecurityStamp = Guid.NewGuid().ToString()
         };
 
