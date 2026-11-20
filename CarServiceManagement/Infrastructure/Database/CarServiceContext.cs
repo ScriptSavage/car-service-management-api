@@ -13,7 +13,13 @@ public class CarServiceContext : IdentityDbContext<ApplicationUser, IdentityRole
 
     public DbSet<Vehicle> Vehicles { get; set; }
 
-    public DbSet<Employee> Employees { get; set; }  
+    public DbSet<Employee> Employees { get; set; }
+
+    public DbSet<Workshop> Workshops { get; set; }
+    
+    public DbSet<Service> Services { get; set; }
+
+    public DbSet<WorkshopService> WorkshopServices { get; set; }
     
     public CarServiceContext(DbContextOptions<CarServiceContext> options) : base(options)
     {
