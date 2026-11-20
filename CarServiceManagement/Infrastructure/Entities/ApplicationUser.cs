@@ -14,4 +14,6 @@ public class ApplicationUser : IdentityUser<long>
     public Customer? Customer { get; set; }
 
     public Employee? Employee { get; set; }
+
+    public Workshop? Workshop { get; set; }
 }
