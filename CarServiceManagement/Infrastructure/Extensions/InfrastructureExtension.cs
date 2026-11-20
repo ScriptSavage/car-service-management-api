@@ -3,7 +3,10 @@ using Infrastructure.Helpers;
 using Infrastructure.Repositories.ApplicationUserRepo;
 using Infrastructure.Repositories.CustomerRepo;
 using Infrastructure.Repositories.EmployeeRepo;
+using Infrastructure.Repositories.ServiceRepo;
 using Infrastructure.Repositories.VehicleRepo;
+using Infrastructure.Repositories.WorkshopRepo;
+using Infrastructure.Repositories.WorkshopServiceRepo;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,6 +34,9 @@ public static class InfrastructureExtension
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<IVehicleRepository, VehicleRepository>();
         services.AddScoped<IEmployeeRepository,EmployeeRepository>();
+        services.AddScoped<IWorkshopRepository,WorkshopRepository>();
+        services.AddScoped<IServiceRepository,ServiceRepository>();
+        services.AddScoped<IWorkshopServiceRepository,WorkshopServiceRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
     }
 }
