@@ -4,6 +4,7 @@ using System.Data;
 using Infrastructure.Entities;
 using Infrastructure.Helpers;
 using Infrastructure.Repositories.EmployeeRepo;
+using Infrastructure.Repositories.WorkshopRepo;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore.Storage;
 using Moq;
@@ -22,10 +23,34 @@ public class CreateNewEmployeeCommandTest
         var mockEmployeeRepo = new Mock<IEmployeeRepository>();
         var mockIUnitOfWork = new Mock<IUnitOfWork>();
         var mockTransaction = new Mock<IDbContextTransaction>();
+        var mockWorkshopRepo = new Mock<IWorkshopRepository>();
 
         var dto = new ApplicationUserDto.RegisterNewUserDto(
             "employee.test", "Jan", "Kowalski", "jan@example.com",
             "Test123!", "Test123!", "123456789");
+
+        var owner = new ApplicationUser
+        {
+            Id = 2L,
+            FirstName = "Owner",
+            LastName = "Test"
+        };
+        var workshop = new Workshop
+        {
+            WorkshopId = 2L,
+            Name = "Test workshop",
+            PhoneNumber = "987654321",
+            ApplicationUser = owner,
+            OwnerId = owner.Id
+        };
+
+        mockUserManager
+            .Setup(manager => manager.FindByIdAsync("2"))
+            .ReturnsAsync(owner);
+
+        mockWorkshopRepo
+            .Setup(repository => repository.GetWorkshopByOwnerId(owner.Id))
+            .ReturnsAsync(workshop);
 
         mockIUnitOfWork
             .Setup(unitOfWork => unitOfWork.BeginTransactionAsync(IsolationLevel.Serializable))
@@ -65,11 +90,12 @@ public class CreateNewEmployeeCommandTest
         var commandHandler = new CreateNewEmployeeCommandHandler(
             mockUserManager.Object,
             mockIUnitOfWork.Object,
-            mockEmployeeRepo.Object);
+            mockEmployeeRepo.Object,
+            mockWorkshopRepo.Object);
         
         // Act
         var result = await commandHandler.Handle(
-            new CreateNewEmployeeCommand(dto), CancellationToken.None);
+            new CreateNewEmployeeCommand("2", dto), CancellationToken.None);
 
         // Assert
         Assert.Equal(1L, result);
@@ -81,6 +107,8 @@ public class CreateNewEmployeeCommandTest
         Assert.Equal(dto.LastName, addedEmployee.ApplicationUser.LastName);
         Assert.Equal(dto.Email, addedEmployee.ApplicationUser.Email);
         Assert.Equal(dto.PhoneNumber, addedEmployee.ApplicationUser.PhoneNumber);
+        Assert.Same(workshop, addedEmployee.Workshop);
+        Assert.Contains(addedEmployee, workshop.Employees);
 
         mockUserManager.Verify(manager => manager.CreateAsync(
             addedEmployee.ApplicationUser, dto.Password), Times.Once);
