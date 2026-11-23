@@ -11,5 +11,9 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
         builder.ToTable("Employees");
         
         builder.HasKey(e => e.EmployeeId);
+        
+        builder.Property(e => e.EmployeeId)
+            .HasColumnName("EmployeeId")
+            .ValueGeneratedOnAdd();
     }
 }
