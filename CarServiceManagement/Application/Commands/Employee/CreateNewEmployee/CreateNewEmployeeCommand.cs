@@ -3,6 +3,6 @@ using MediatR;
 
 namespace Application.Commands.Employee.CreateNewEmployee;
 
-public record CreateNewEmployeeCommand(ApplicationUserDto.RegisterNewUserDto NewEmployee): IRequest<long>
+public record CreateNewEmployeeCommand(string OwnerId, ApplicationUserDto.RegisterNewUserDto NewEmployee): IRequest<long>
 {
 }

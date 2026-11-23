@@ -1,6 +1,7 @@
 ﻿using Application.Dto.ApplicationUser;
 using Infrastructure.Helpers;
 using Infrastructure.Repositories.EmployeeRepo;
+using Infrastructure.Repositories.WorkshopRepo;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
@@ -11,20 +12,33 @@ public class CreateNewEmployeeCommandHandler : IRequestHandler<CreateNewEmployee
     private readonly UserManager<Infrastructure.Entities.ApplicationUser> _userManager;
     private readonly IUnitOfWork  _unitOfWork;
     private readonly IEmployeeRepository _employeeRepository;
+    private readonly IWorkshopRepository _workshopRepository;
     
     
 
     public CreateNewEmployeeCommandHandler(UserManager<Infrastructure.Entities.ApplicationUser> userManager, 
         IUnitOfWork unitOfWork,
-        IEmployeeRepository employeeRepository)
+        IEmployeeRepository employeeRepository,
+        IWorkshopRepository workshopRepository)
     {
         _userManager = userManager;
         _unitOfWork = unitOfWork;
         _employeeRepository = employeeRepository;
+        _workshopRepository = workshopRepository;
     }
 
     public async Task<long> Handle(CreateNewEmployeeCommand request, CancellationToken cancellationToken)
     {
+        var owner = await _userManager.FindByIdAsync(request.OwnerId);
+
+        var ownerWorkshop = await _workshopRepository.GetWorkshopByOwnerId(owner.Id);
+
+        if (ownerWorkshop == null)
+        {
+            throw new ArgumentException("No Workshops found");
+        }
+
+
         await using var transaction = await _unitOfWork.BeginTransactionAsync();
         try
         {
@@ -61,8 +75,11 @@ public class CreateNewEmployeeCommandHandler : IRequestHandler<CreateNewEmployee
             var newEmployee = new Infrastructure.Entities.Employee
             {
                 ApplicationUserId = newAppUser.Id,
-                ApplicationUser = newAppUser
+                ApplicationUser = newAppUser,
+                Workshop = ownerWorkshop
             };
+            
+            ownerWorkshop.Employees.Add(newEmployee);
             
             await _employeeRepository.AddAsync(newEmployee);
             await _unitOfWork.SaveChangesAsync();
