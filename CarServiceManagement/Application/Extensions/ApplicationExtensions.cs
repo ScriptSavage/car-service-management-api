@@ -9,6 +9,9 @@ using Application.Commands.Workshop.CreateNewWorkshop;
 using Application.Commands.Workshop.ModifyWorkshop;
 using Application.Queries.ApplicationUser.GetAllUsers;
 using Application.Queries.Customers.GetCustomerById;
+using Application.Queries.Employees.GetOwnerEmployees;
+using Application.Queries.Services.GetAllWorkshopServices;
+using Application.Queries.Workshops.GetAllWorkshops;
 using Infrastructure.Database;
 using Infrastructure.Entities;
 using Infrastructure.Extensions;
@@ -49,8 +52,9 @@ public static class ApplicationExtensions
         
         services.AddMediatR(typeof(GetAllUserQuery));
         services.AddMediatR(typeof(GetCustomerByIdQuery));
-        
-        
+        services.AddMediatR(typeof(GetOwnerEmployeesQuery));
+        services.AddMediatR(typeof(GetAllWorkshopServicesQuery));
+        services.AddMediatR(typeof(GetAllWorkshopsQuery));
     }
         
 }
