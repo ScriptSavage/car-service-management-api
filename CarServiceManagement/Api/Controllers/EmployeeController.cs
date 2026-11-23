@@ -1,4 +1,5 @@
-﻿using Application.Commands.Employee.CreateNewEmployee;
+﻿using System.Security.Claims;
+using Application.Commands.Employee.CreateNewEmployee;
 using Application.Dto.ApplicationUser;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -32,7 +33,14 @@ public class EmployeeController : ControllerBase
     [Authorize(Roles = "Owner")]
     public async Task<IActionResult> AddNewEmployee([FromBody] ApplicationUserDto.RegisterNewUserDto newEmployee,CancellationToken token)
     {
-        var newEmployeeId = await _mediator.Send(new CreateNewEmployeeCommand(newEmployee), token);
+        var ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (ownerId is null)
+        {
+            return Unauthorized();
+        }
+
+        var newEmployeeId = await _mediator.Send(new CreateNewEmployeeCommand(ownerId, newEmployee), token);
         return StatusCode(StatusCodes.Status200OK, newEmployeeId);
     }
 
