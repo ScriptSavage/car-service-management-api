@@ -27,4 +27,12 @@ public class EmployeeRepository : IEmployeeRepository
     {
         return await _context.Employees.FindAsync(id);
     }
+
+    public async Task<IEnumerable<Employee>> GetAllEmployeesAsync(long workshopId)
+    {
+        return await _context.Employees
+            .Include(e=>e.ApplicationUser)
+            .Where(e=>e.WorkshopId == workshopId)
+            .ToListAsync();
+    }
 }
