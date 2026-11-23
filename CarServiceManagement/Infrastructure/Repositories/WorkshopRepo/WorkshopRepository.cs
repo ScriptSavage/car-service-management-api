@@ -27,4 +27,28 @@ public class WorkshopRepository : IWorkshopRepository
 
     public async Task<Workshop?> GetWorkshopByOwnerId(long ownerId) => await _carServiceContext.Workshops
         .FirstOrDefaultAsync(e => e.OwnerId == ownerId);
+
+    public async Task<bool> DoesOwnerAlreadyHaveWorkshop(long workshopId)
+    {
+        return await _carServiceContext.Workshops.AnyAsync(e => e.WorkshopId == workshopId);
+    }
+
+    public async Task<IEnumerable<Workshop>> GetWorkshopServices(long workshopId)
+    {
+        return await _carServiceContext.Workshops
+            .Include(e => e.WorkshopServices)
+            .ThenInclude(e => e.Service)
+            .Where(e => e.WorkshopId == workshopId)
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
+    public async Task<IEnumerable<Workshop>> GetWorkshopsDetails()
+    {
+        return await _carServiceContext.Workshops
+            .Include(e => e.ApplicationUser)
+            .OrderBy(e=>e.Name)
+            .AsNoTracking()
+            .ToListAsync();
+    }
 }
