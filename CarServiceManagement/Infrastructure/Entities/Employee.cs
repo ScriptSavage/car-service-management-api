@@ -7,5 +7,6 @@ public class Employee
     public required ApplicationUser ApplicationUser { get; set; }
     public long ApplicationUserId { get; init; }
 
-    public Workshop Workshop { get; set; }
+    public required Workshop Workshop { get; set; }
+    public long WorkshopId { get; set; }
 }
