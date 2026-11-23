@@ -22,6 +22,10 @@ public class GlobalErrorHandlingMiddleware : IMiddleware
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
         }
+        catch (ArgumentException argumentException)
+        {
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+        }
         catch (Exception e)
         {
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
