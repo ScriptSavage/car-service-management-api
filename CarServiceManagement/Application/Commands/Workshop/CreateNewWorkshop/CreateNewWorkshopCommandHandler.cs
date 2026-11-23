@@ -24,10 +24,15 @@ public class CreateNewWorkshopCommandHandler : IRequestHandler<CreateNewWorkshop
     public async Task<long> Handle(CreateNewWorkshopCommand request, CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByIdAsync(request.UserId);
-
         if (user == null)
         {
             throw new UnauthorizedAccessException();
+        }
+        
+        var ownerWorkshop = await _workshopRepository.GetWorkshopByOwnerId(user.Id);
+        if (ownerWorkshop != null)
+        {
+            throw new ArgumentException("Workshop already exists");
         }
 
         var userRoles = await _userManager.GetRolesAsync(user);
