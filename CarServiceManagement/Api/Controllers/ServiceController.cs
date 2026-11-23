@@ -1,6 +1,7 @@
 using Application.Commands.Services.CreateNewService;
 using Application.Dto.Service;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -17,6 +18,7 @@ public class ServiceController : ControllerBase
 
 
     [HttpPost]
+    [Authorize(Roles = "Admin, Owner")]
     public async Task<IActionResult> AddNewService([FromBody] NewServiceDto request)
     {
         await _mediator.Send(new CreateNewServiceCommand(request));
