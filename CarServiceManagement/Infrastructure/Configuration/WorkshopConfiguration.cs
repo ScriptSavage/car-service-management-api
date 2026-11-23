@@ -27,7 +27,7 @@ public class WorkshopConfiguration : IEntityTypeConfiguration<Workshop>
         
         builder.HasMany(e=>e.Employees)
             .WithOne(e=>e.Workshop)
-            .HasForeignKey(e=>e.EmployeeId)
+            .HasForeignKey(e=>e.WorkshopId)
             .OnDelete(DeleteBehavior.NoAction);
     }
 }
