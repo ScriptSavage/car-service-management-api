@@ -4,6 +4,7 @@ using Application.Commands.Employee.CreateNewEmployee;
 using Application.Commands.Services.AddServiceToWorkshop;
 using Application.Commands.Services.ChangeServicePrice;
 using Application.Commands.Services.CreateNewService;
+using Application.Commands.Services.DeleteServiceFromWorkshop;
 using Application.Commands.Vehicle.CreateVehicle;
 using Application.Commands.Workshop.CreateNewWorkshop;
 using Application.Commands.Workshop.ModifyWorkshop;
@@ -12,6 +13,7 @@ using Application.Queries.Customers.GetCustomerById;
 using Application.Queries.Employees.GetOwnerEmployees;
 using Application.Queries.Services.GetAllWorkshopServices;
 using Application.Queries.Workshops.GetAllWorkshops;
+using Application.Queries.Workshops.GetWorkshop;
 using Infrastructure.Database;
 using Infrastructure.Entities;
 using Infrastructure.Extensions;
@@ -49,12 +51,14 @@ public static class ApplicationExtensions
         services.AddMediatR(typeof(CreateNewServiceCommand));
         services.AddMediatR(typeof(AddServiceToWorkshopCommand));
         services.AddMediatR(typeof(ChangeServicePriceCommand));
+        services.AddMediatR(typeof(DeleteServiceFromWorkshopCommand));
         
         services.AddMediatR(typeof(GetAllUserQuery));
         services.AddMediatR(typeof(GetCustomerByIdQuery));
         services.AddMediatR(typeof(GetOwnerEmployeesQuery));
         services.AddMediatR(typeof(GetAllWorkshopServicesQuery));
         services.AddMediatR(typeof(GetAllWorkshopsQuery));
+        services.AddMediatR(typeof(GetWorkshopQuery));
     }
         
 }
