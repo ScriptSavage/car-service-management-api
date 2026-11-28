@@ -42,8 +42,8 @@ public class GetAllWorkshopsQueryTests
         
         var expected = new List<WorkshopDetailsDto>()
         {
-            new WorkshopDetailsDto("ownerFirstName1", "ownerLastName1", "workshopName1", "123456789"),
-            new WorkshopDetailsDto("ownerFirstName2", "ownerLastName2", "workshopName2", "999888777")
+            new("ownerFirstName1", "ownerLastName1", "workshopName1", "123456789"),
+            new("ownerFirstName2", "ownerLastName2", "workshopName2", "999888777")
         };
         
         mockWorkshopRepo
