@@ -22,7 +22,7 @@ public class WorkshopServiceRepository : IWorkshopServiceRepository
         return await _context.WorkshopServices.ToListAsync();
     }
 
-    public Task<WorkshopService?> GetByIdAsync(long id)
+    public Task<WorkshopService?> FindByIdAsync(long id)
     {
         throw new NotImplementedException();
     }
@@ -31,5 +31,10 @@ public class WorkshopServiceRepository : IWorkshopServiceRepository
     {
         return await _context.WorkshopServices
             .FindAsync(serviceId, workshopId);
+    }
+
+    public void DeleteServiceFromWorkshopAsync(WorkshopService workshopService)
+    {
+        _context.WorkshopServices.Remove(workshopService);
     }
 }
