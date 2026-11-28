@@ -21,7 +21,7 @@ public class VehicleRepository : IVehicleRepository
         return await _context.Vehicles.ToListAsync();
     }
 
-    public async Task<Vehicle?> GetByIdAsync(long id)
+    public async Task<Vehicle?> FindByIdAsync(long id)
     {
         return await _context.Vehicles.FindAsync(id);
     }

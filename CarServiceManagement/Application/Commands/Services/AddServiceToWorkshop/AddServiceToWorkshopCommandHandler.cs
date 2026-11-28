@@ -43,7 +43,7 @@ public class AddServiceToWorkshopCommandHandler : IRequestHandler<AddServiceToWo
             throw new ApplicationException("Workshop not found");
         }
 
-        var service = await _serviceRepository.GetByIdAsync(request.ServiceId);
+        var service = await _serviceRepository.FindByIdAsync(request.ServiceId);
 
         if (service is null)
         {

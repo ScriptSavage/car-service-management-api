@@ -18,7 +18,7 @@ public class GetAllWorkshopServicesQueryHandler : IRequestHandler<GetAllWorkshop
 
     public async Task<IEnumerable<WorkshopServicesDto>> Handle(GetAllWorkshopServicesQuery request, CancellationToken cancellationToken)
     {
-        var workshop = await _workshopRepository.GetByIdAsync(request.WorkshopId);
+        var workshop = await _workshopRepository.FindByIdAsync(request.WorkshopId);
         if (workshop is null)
         {
             throw new NotFoundException("Workshop does not exists");

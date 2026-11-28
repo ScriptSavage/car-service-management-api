@@ -17,8 +17,8 @@ public class WorkshopRepository : IWorkshopRepository
 
     public async Task<IEnumerable<Workshop>> GetAllAsync() => await _carServiceContext.Workshops.ToListAsync();
 
-    public async Task<Workshop?> GetByIdAsync(long id) => await _carServiceContext.Workshops.FindAsync(id);
-
+    public async Task<Workshop?> FindByIdAsync(long id) => await _carServiceContext.Workshops.FindAsync(id);
+    
     public async Task<bool> DoesWorkshopPhoneAlreadyExist(string phoneNumber) => await _carServiceContext.Workshops
         .AnyAsync(e => e.PhoneNumber == phoneNumber);
 

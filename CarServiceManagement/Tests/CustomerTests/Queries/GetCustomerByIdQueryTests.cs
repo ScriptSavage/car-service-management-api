@@ -21,7 +21,7 @@ public class GetCustomerByIdQueryTests
         };
         
         mockedCustomerRepository
-            .Setup(repo => repo.GetByIdAsync(1))
+            .Setup(repo => repo.FindByIdAsync(1))
             .ReturnsAsync(validCustomer);
         
         
@@ -32,7 +32,7 @@ public class GetCustomerByIdQueryTests
         Assert.NotNull(result);
         Assert.Equal(validCustomer.CustomerId, result.CustomerId);
         
-        mockedCustomerRepository.Verify(repo => repo.GetByIdAsync(It.IsAny<long>()), Times.Once);
+        mockedCustomerRepository.Verify(repo => repo.FindByIdAsync(It.IsAny<long>()), Times.Once);
     }
 
 
@@ -42,7 +42,7 @@ public class GetCustomerByIdQueryTests
         var mockedCustomerRepository = new Mock<ICustomerRepository>();
 
         mockedCustomerRepository
-            .Setup(e => e.GetByIdAsync(1))
+            .Setup(e => e.FindByIdAsync(1))
             .ReturnsAsync((Customer?)null);
 
 
@@ -52,7 +52,7 @@ public class GetCustomerByIdQueryTests
         
         
         mockedCustomerRepository
-            .Verify(repo => repo.GetByIdAsync(It.IsAny<long>()), Times.Once);
+            .Verify(repo => repo.FindByIdAsync(It.IsAny<long>()), Times.Once);
         
         Assert.Equal("Customer not found", exception.Message);
     }

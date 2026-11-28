@@ -23,7 +23,7 @@ public class EmployeeRepository : IEmployeeRepository
         return await _context.Employees.ToListAsync();
     }
 
-    public async Task<Employee?> GetByIdAsync(long id)
+    public async Task<Employee?> FindByIdAsync(long id)
     {
         return await _context.Employees.FindAsync(id);
     }

@@ -42,7 +42,7 @@ public class ChangeServicePriceCommandHandler : IRequestHandler<ChangeServicePri
             throw new ArgumentException("Workshop not found");
         }
         
-        var service = await _serviceRepository.GetByIdAsync(request.ServiceId);
+        var service = await _serviceRepository.FindByIdAsync(request.ServiceId);
         if (service is null)
         {
             throw new ArgumentException("Service not found");

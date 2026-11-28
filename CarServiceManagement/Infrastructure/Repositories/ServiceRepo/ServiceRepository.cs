@@ -22,7 +22,7 @@ public class ServiceRepository : IServiceRepository
         return await _context.Services.ToListAsync();
     }
 
-    public async Task<Service?> GetByIdAsync(long id)
+    public async Task<Service?> FindByIdAsync(long id)
     {
         return await _context.Services.FindAsync(id);
     }

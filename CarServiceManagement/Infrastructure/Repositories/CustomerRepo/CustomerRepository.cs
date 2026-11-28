@@ -23,7 +23,7 @@ public class CustomerRepository : ICustomerRepository
         return await _carServiceContext.Customers.ToListAsync();
     }
 
-    public async Task<Customer?> GetByIdAsync(long id)
+    public async Task<Customer?> FindByIdAsync(long id)
     {
         return await _carServiceContext.Customers.FindAsync(id);
     }
