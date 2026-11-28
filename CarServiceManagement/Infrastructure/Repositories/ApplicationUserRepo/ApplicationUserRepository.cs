@@ -27,4 +27,9 @@ public class ApplicationUserRepository : IApplicationUserRepository
     {
         return await _context.ApplicationUsers.ToListAsync();
     }
+
+    public async Task<ApplicationUser?> FindUserById(long id)
+    {
+        return await _context.ApplicationUsers.FindAsync(id);
+    }
 }

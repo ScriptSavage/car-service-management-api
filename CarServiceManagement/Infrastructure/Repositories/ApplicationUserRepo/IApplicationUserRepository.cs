@@ -8,4 +8,6 @@ public interface IApplicationUserRepository
     Task<bool> DoesEmailAlreadyExistAsync(string email);
     
     Task<IEnumerable<ApplicationUser>> GetAllUsers();
+    
+    Task<ApplicationUser?> FindUserById(long id);
 }
