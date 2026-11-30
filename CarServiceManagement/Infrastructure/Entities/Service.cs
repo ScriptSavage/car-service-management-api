@@ -7,4 +7,6 @@ public class Service
     public required string Description { get; set; }
     
     public ICollection<WorkshopService> WorkshopServices { get; set; } = [];
+    
+    public ICollection<AppointmentServices> AppointmentServices { get; set; } = [];
 }
