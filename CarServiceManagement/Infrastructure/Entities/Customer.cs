@@ -8,6 +8,7 @@ public class Customer
     public string? Email { get; set; }
     public string? PhoneNumber { get; set; }
 
+    public ICollection<Appointment> Appointments { get; set; } = [];
 
     public ApplicationUser? ApplicationUser { get; set; }
     public long? ApplicationUserId { get; set; }

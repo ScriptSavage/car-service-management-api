@@ -12,4 +12,6 @@ public class Workshop
     public ICollection<Employee> Employees { get; set; } = [];
 
     public ICollection<WorkshopService> WorkshopServices { get; set; } = [];
+    
+    public ICollection<Appointment> Appointments { get; set; } = [];
 }

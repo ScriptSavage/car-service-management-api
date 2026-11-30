@@ -13,4 +13,6 @@ public class Vehicle
 
     public required Customer Customer { get; set; }
     public long CustomerId { get; set; }
+    
+    public ICollection<Appointment> Appointments { get; set; } = [];
 }

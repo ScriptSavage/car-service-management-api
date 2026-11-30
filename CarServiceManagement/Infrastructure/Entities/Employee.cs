@@ -9,4 +9,6 @@ public class Employee
 
     public required Workshop Workshop { get; set; }
     public long WorkshopId { get; set; }
+    
+    public ICollection<Appointment> Appointments { get; set; } = [];
 }
