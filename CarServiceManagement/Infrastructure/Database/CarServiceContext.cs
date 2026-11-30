@@ -9,6 +9,7 @@ public class CarServiceContext : IdentityDbContext<ApplicationUser, IdentityRole
 {
 
     public DbSet<ApplicationUser> ApplicationUsers { get; set; }
+    
     public DbSet<Customer> Customers { get; set; }
 
     public DbSet<Vehicle> Vehicles { get; set; }
@@ -20,6 +21,10 @@ public class CarServiceContext : IdentityDbContext<ApplicationUser, IdentityRole
     public DbSet<Service> Services { get; set; }
 
     public DbSet<WorkshopService> WorkshopServices { get; set; }
+
+    public DbSet<Appointment> Appointments { get; set; }
+    
+    public DbSet<AppointmentServices> AppointmentServices { get; set; }
     
     public CarServiceContext(DbContextOptions<CarServiceContext> options) : base(options)
     {
