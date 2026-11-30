@@ -14,5 +14,5 @@ public interface IWorkshopRepository : IRepository<Workshop>
     Task<IEnumerable<Workshop>> GetWorkshopServices(long workshopId);
 
     Task<IEnumerable<Workshop>> GetWorkshopsDetails();
-
+    
 }
